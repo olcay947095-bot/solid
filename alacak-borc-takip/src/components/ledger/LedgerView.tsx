@@ -6,7 +6,7 @@ import { STATUS_META, type SortOption } from "@/lib/constants";
 import { useLedger } from "@/store/LedgerProvider";
 import { useToast } from "@/store/ToastProvider";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { exportReportPdf, pdfOutcomeToast } from "@/lib/report";
+import { useReportPreview } from "@/hooks/useReportPreview";
 import { formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/Card";
@@ -53,6 +53,7 @@ export function LedgerView({
 }) {
   const { rows, transactions, displayCurrency, loading } = useLedger();
   const toast = useToast();
+  const { preview: previewReport, modal: reportModal } = useReportPreview();
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [sort, setSort] = useState<SortOption>("due-asc");
   const [page, setPage] = useState(1);
@@ -143,12 +144,12 @@ export function LedgerView({
     !!debouncedSearch.trim();
 
   const trimmedSearch = debouncedSearch.trim();
-  const handlePdf = async () => {
+  const handlePdf = () => {
     if (filtered.length === 0) {
       toast.warning("Raporlanacak kayıt yok", "Lütfen filtreleri değiştirin.");
       return;
     }
-    const outcome = await exportReportPdf({
+    void previewReport({
       rows: filtered,
       scope: "all",
       from: filters.from,
@@ -159,8 +160,6 @@ export function LedgerView({
       searchLabel: trimmedSearch || undefined,
       displayCurrency,
     });
-    const notice = pdfOutcomeToast(outcome);
-    toast[notice.tone](notice.title, notice.description);
   };
 
   return (
@@ -274,6 +273,8 @@ export function LedgerView({
           {isFiltered ? `${filtered.length} kayıt gösteriliyor` : `${filtered.length} kayıt`} · yukarı kaydırın
         </p>
       ) : null}
+
+      {reportModal}
     </div>
   );
 }

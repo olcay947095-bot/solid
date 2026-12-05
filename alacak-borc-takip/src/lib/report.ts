@@ -221,6 +221,9 @@ export function buildReportHtml(opts: ReportOptions): string {
 
 /* --- Gerçek PDF üretimi (jsPDF) ---------------------------------------------- */
 
+/** jsPDF renk üçlüsü (0–255). Değiştirilebilir tuple olmalı; Color tipi readonly kabul etmez. */
+type Rgb = [number, number, number];
+
 const RGB = {
   brand: [5, 150, 105],
   brandSoft: [247, 250, 249],
@@ -232,9 +235,9 @@ const RGB = {
   white: [255, 255, 255],
   receivable: [5, 150, 105],
   payable: [220, 38, 38],
-} as const;
+} satisfies Record<string, Rgb>;
 
-const STATUS_RGB: Record<string, readonly [number, number, number]> = {
+const STATUS_RGB: Record<string, Rgb> = {
   paid: [16, 185, 129],
   overdue: [239, 68, 68],
   partial: [245, 158, 11],
@@ -455,95 +458,3 @@ export async function buildReportPdf(opts: ReportOptions): Promise<Blob> {
   return doc.output("blob");
 }
 
-/* --- Sunum ---------------------------------------------------------------- */
-
-/** Raporun nasıl sunulduğunu belirtir. */
-export type PdfOutcome = "open" | "download" | "blocked";
-
-/** Raporu Blob URL ile yeni sekmede açar. */
-function openInNewTab(url: string): boolean {
-  const win = window.open(url, "_blank");
-  if (!win) return false;
-  return true;
-}
-
-/** Blob'u indirilebilir bir dosya olarak kaydeder. */
-function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
-/**
- * Raporu gerçek bir PDF olarak üretip yeni sekmede açar.
- * Yeni sekme, kullanıcı hareketi korunması için senkron açılır; içerik async hazırlanır.
- * Açılır pencere engellenirse PDF indirilir; üretim başarısız olursa HTML raporuna düşülür.
- */
-export async function exportReportPdf(opts: ReportOptions): Promise<PdfOutcome> {
-  let win: Window | null = null;
-  try {
-    win = window.open("", "_blank");
-  } catch {
-    win = null;
-  }
-
-  try {
-    const blob = await buildReportPdf(opts);
-    const url = URL.createObjectURL(blob);
-    if (win) {
-      win.location.href = url;
-      window.setTimeout(() => URL.revokeObjectURL(url), 120_000);
-      return "open";
-    }
-    downloadBlob(blob, `${BRAND.full} - Alacak Borc Raporu.pdf`);
-    return "download";
-  } catch (err) {
-    console.error("PDF üretilemedi, HTML raporuna düşülüyor:", err);
-    if (win) win.close();
-    try {
-      const html = buildReportHtml(opts);
-      const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
-      if (openInNewTab(url)) {
-        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-        return "open";
-      }
-      downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), `${BRAND.full} - Alacak Borc Raporu.html`);
-      return "download";
-    } catch {
-      return "blocked";
-    }
-  }
-}
-
-/** PDF sunum sonucunu kullanıcı bildirimine çevirir. */
-export function pdfOutcomeToast(outcome: PdfOutcome): {
-  tone: "success" | "error" | "info";
-  title: string;
-  description: string;
-} {
-  switch (outcome) {
-    case "open":
-      return {
-        tone: "success",
-        title: "Rapor açıldı",
-        description: "PDF yeni sekmede görüntüleniyor.",
-      };
-    case "download":
-      return {
-        tone: "info",
-        title: "Rapor indirildi",
-        description: "PDF dosyası indirilenler klasörüne kaydedildi.",
-      };
-    default:
-      return {
-        tone: "error",
-        title: "Rapor açılamadı",
-        description: "Tarayıcınız açılır pencereyi engelliyor olabilir.",
-      };
-  }
-}

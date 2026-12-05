@@ -8,7 +8,8 @@ import { useToast } from "@/store/ToastProvider";
 import { monthlyCashFlow } from "@/lib/ledger";
 import { formatCompact, formatCurrency } from "@/lib/format";
 import { downloadCsv, downloadExcel } from "@/lib/csv";
-import { exportReportPdf, pdfOutcomeToast, type ReportScope } from "@/lib/report";
+import { type ReportScope } from "@/lib/report";
+import { useReportPreview } from "@/hooks/useReportPreview";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Field";
@@ -43,6 +44,7 @@ const SCOPE_OPTIONS: { value: ReportScope; label: string }[] = [
 export function ReportsView() {
   const { rows, displayCurrency, rates, loading } = useLedger();
   const toast = useToast();
+  const { preview: previewReport, busy: reportBusy, modal: reportModal } = useReportPreview();
   const [type, setType] = useState<"all" | TxType>("all");
   const [status, setStatus] = useState<TxStatus | "all">("all");
   const [scope, setScope] = useState<ReportScope>("all");
@@ -117,12 +119,12 @@ export function ReportsView() {
     }
   };
 
-  const handlePdf = async () => {
+  const handlePdf = () => {
     if (filtered.length === 0) {
       toast.warning("Raporlanacak kayıt yok", "Lütfen filtreleri değiştirin.");
       return;
     }
-    const outcome = await exportReportPdf({
+    void previewReport({
       rows: filtered,
       scope,
       contact: activeContact,
@@ -132,8 +134,6 @@ export function ReportsView() {
       statusLabel: status !== "all" ? STATUS_META[status].label : undefined,
       displayCurrency,
     });
-    const notice = pdfOutcomeToast(outcome);
-    toast[notice.tone](notice.title, notice.description);
   };
 
   return (
@@ -209,8 +209,9 @@ export function ReportsView() {
               leftIcon={<Printer className="h-4 w-4" />}
               rightIcon={<Download className="h-4 w-4 opacity-70" />}
               onClick={handlePdf}
+              disabled={reportBusy}
             >
-              PDF Rapor
+              {reportBusy ? "Hazırlanıyor…" : "PDF Rapor"}
             </Button>
           </div>
         </div>
@@ -333,6 +334,8 @@ export function ReportsView() {
         Tüm tutarlar seçili gösterim para birimine ({displayCurrency}) Ayarlar'da tanımlı döviz
         kurlarıyla çevrilmiştir. Dışa aktarılan dosyalar işlemlerin kendi para birimini içerir.
       </p>
+
+      {reportModal}
     </div>
   );
 }

@@ -1,0 +1,269 @@
+{
+  "users": [
+    {
+      "id": "2cccade7b4e41188af7186bb",
+      "username": "Yuki",
+      "email": "yuki@example.com",
+      "salt": "d2b20c48dcacc43ad78ac657527fe87b",
+      "passwordHash": "c6c24afaa5515b93f7570b486fdc5129f775c6ef2ecfa66ffffb552e513b7ae5a938af5ffac2e1dd57a1ff7cc8fb1f7fe39ba59c4cc0b6b722577b5a96b4ec4e",
+      "avatarColor": "#0ea5e9",
+      "nativeLanguage": "en",
+      "targetLanguage": "ja",
+      "levelCode": "A1",
+      "xp": 112,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.757Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    },
+    {
+      "id": "55a06b5e80ef960af5637082",
+      "username": "Minji",
+      "email": "minji@example.com",
+      "salt": "41b78c8530c4c220f2982cceb3ae4480",
+      "passwordHash": "dd6fe980f06b08b8806712b7493f3a75c2b153924777012237350ff9c7b7d4f2425a82cec3a4458a57805ac21e2b4730d119758a27b16bc610cd6bf236ed580f",
+      "avatarColor": "#8b5cf6",
+      "nativeLanguage": "en",
+      "targetLanguage": "ko",
+      "levelCode": "A1",
+      "xp": 88,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.792Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    },
+    {
+      "id": "06c33b4662735cdecf1ff754",
+      "username": "Carlos",
+      "email": "carlos@example.com",
+      "salt": "bc003db5a22a4ab08cd76842db9ba3f4",
+      "passwordHash": "df36b67bd325d5e5f5f64241da0ae022f1278e611dc4b279948d7aca68171a2fe78f1e49b1e3efa7ded53c7ea70c5687f0310ae877846b9e6bc488b515d699ca",
+      "avatarColor": "#8b5cf6",
+      "nativeLanguage": "en",
+      "targetLanguage": "es",
+      "levelCode": "A1",
+      "xp": 130,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.829Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    },
+    {
+      "id": "af20a05ef79d91b97cf401b1",
+      "username": "Amélie",
+      "email": "amélie@example.com",
+      "salt": "7ce2ced0e9bc6dc662a5a8148f40067d",
+      "passwordHash": "dab080fa0a97f3470985b74f1109e274a13cc8c1ef19d7caff750b85b40a54e7603e71149ba69c1aa7c2c2bf39d9b49461785aad85e1eaafa8114cfaa9f26c8b",
+      "avatarColor": "#10b981",
+      "nativeLanguage": "en",
+      "targetLanguage": "fr",
+      "levelCode": "A1",
+      "xp": 76,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.860Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    },
+    {
+      "id": "cd81d6c9a8faba182097b6b8",
+      "username": "Wei",
+      "email": "wei@example.com",
+      "salt": "e8c54c01a20a10d0deb6b42bf34b2604",
+      "passwordHash": "447d6da28e5c8d4be0c8ac752d217d9a12be70e5dcfe0d54b37f9c311d87cd85b2978b33451f28c86f7b4d58a481e13142f35207033f2b8e3d36ce4a6ae565df",
+      "avatarColor": "#8b5cf6",
+      "nativeLanguage": "en",
+      "targetLanguage": "zh",
+      "levelCode": "A1",
+      "xp": 100,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.892Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    },
+    {
+      "id": "2c77e53a099a40e378caff3f",
+      "username": "Sam",
+      "email": "sam@example.com",
+      "salt": "ab3dbcd65cbce2f71de35ff4ec6a2c91",
+      "passwordHash": "35fcfa6564c5d6befbf151e92381092567999477285df0a9438e11c147cd670c62ad38ed5b5ad4c5ea32c3133df2dc05e59cf4592d0533d54921aaddf5ee873b",
+      "avatarColor": "#8b5cf6",
+      "nativeLanguage": "en",
+      "targetLanguage": "en",
+      "levelCode": "A1",
+      "xp": 64,
+      "streak": 0,
+      "lastStudyDate": null,
+      "createdAt": "2026-12-05T01:28:47.923Z",
+      "progress": {
+        "lessons": {}
+      },
+      "skillAgg": {},
+      "activity": {},
+      "stats": {
+        "vocabCards": 0,
+        "grammarPerfect": 0,
+        "listeningDone": 0,
+        "shadowingDone": 0,
+        "langs": {},
+        "posts": 0
+      },
+      "achievements": [],
+      "achievementDates": {}
+    }
+  ],
+  "sessions": {
+    "ea0e66b1551aa63a5655ade2ad8ad8b228c8423944bea8349bf13c3bc68d9d91": {
+      "userId": "06c33b4662735cdecf1ff754",
+      "expires": 1799026132036
+    }
+  },
+  "posts": [
+    {
+      "id": "p1",
+      "userId": "2cccade7b4e41188af7186bb",
+      "username": "Yuki",
+      "avatarColor": "#0ea5e9",
+      "language": "ja",
+      "content": "Just finished all the N5 greetings lessons! The shadowing module is surprisingly fun 🎧",
+      "createdAt": "2026-12-04T22:28:47.757Z",
+      "likes": [],
+      "likeCount": 12,
+      "comments": []
+    },
+    {
+      "id": "p2",
+      "userId": "55a06b5e80ef960af5637082",
+      "username": "Minji",
+      "avatarColor": "#8b5cf6",
+      "language": "ko",
+      "content": "TOPIK1 food unit vocabulary is so useful. I can finally read a menu 🍜",
+      "createdAt": "2026-12-04T22:28:47.792Z",
+      "likes": [],
+      "likeCount": 8,
+      "comments": []
+    },
+    {
+      "id": "p3",
+      "userId": "06c33b4662735cdecf1ff754",
+      "username": "Carlos",
+      "avatarColor": "#8b5cf6",
+      "language": "es",
+      "content": "7 day streak! El subjuntivo todavía me cuesta pero vamos 💪",
+      "createdAt": "2026-12-04T20:28:47.829Z",
+      "likes": [],
+      "likeCount": 15,
+      "comments": []
+    },
+    {
+      "id": "p4",
+      "userId": "af20a05ef79d91b97cf401b1",
+      "username": "Amélie",
+      "avatarColor": "#10b981",
+      "language": "fr",
+      "content": "Le module d'écoute m'a aidée énormément avec la prononciation.",
+      "createdAt": "2026-12-04T22:28:47.860Z",
+      "likes": [],
+      "likeCount": 6,
+      "comments": []
+    },
+    {
+      "id": "p5",
+      "userId": "cd81d6c9a8faba182097b6b8",
+      "username": "Wei",
+      "avatarColor": "#8b5cf6",
+      "language": "zh",
+      "content": "HSK1 tones are tricky but the listening drills really help. 加油!",
+      "createdAt": "2026-12-05T00:28:47.892Z",
+      "likes": [],
+      "likeCount": 10,
+      "comments": []
+    },
+    {
+      "id": "p6",
+      "userId": "2c77e53a099a40e378caff3f",
+      "username": "Sam",
+      "avatarColor": "#8b5cf6",
+      "language": "en",
+      "content": "Started English A1 today. The course levels make it really clear where to begin.",
+      "createdAt": "2026-12-05T00:28:47.923Z",
+      "likes": [],
+      "likeCount": 4,
+      "comments": []
+    }
+  ],
+  "counters": {
+    "user": 6,
+    "post": 6,
+    "comment": 0
+  }
+}
